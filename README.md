@@ -169,14 +169,6 @@ Confirme que o Docker Desktop (ou o daemon) está a correr antes de `docker comp
 
 Antivirus ou outro processo a segurar `query_engine-windows.dll.node`. Feche editores que usem a pasta, exclua `node_modules/.prisma` se necessário e volte a correr `yarn db:generate`, ou execute o terminal como administrador só se for inevitável.
 
-### Login redireciona e volta a `/auth`
-
-O fluxo de login usa **POST urlencoded** + **302** para gravar o cookie antes do GET ao dashboard. Se ainda falhar: confirme **mesma origem** (ex.: não misturar `localhost` com `127.0.0.1`), `AUTH_SECRET` consistente e cookies permitidos no browser.
-
-### Sessão / cookie
-
-- Cookie **HttpOnly**, `SameSite=Lax`, `Path=/`; em produção o servidor acrescenta `Secure`.
-- Logout: link **`GET /api/auth/logout`** (navegação completa) para limpar cookie e ir a `/auth`.
 
 ### Prisma 6 vs avisos da extensão / CLI Prisma 7
 
