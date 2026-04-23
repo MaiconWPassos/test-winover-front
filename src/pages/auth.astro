@@ -1,0 +1,11 @@
+---
+import AuthShellLayout from '@/layouts/AuthShellLayout.astro';
+import AuthPage from '@/components/auth/AuthPage';
+---
+
+<AuthShellLayout
+	title="Parceiros · Winover"
+	description="Login e cadastro de fornecedores no marketplace Winover."
+>
+	<AuthPage client:load />
+</AuthShellLayout>

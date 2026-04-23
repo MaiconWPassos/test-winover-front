@@ -1,0 +1,24 @@
+# A cada `docker compose up`, o entrypoint corre `migrate deploy` e depois
+# `node prisma/seed.mjs` (utilizador demo + produtos). Ver docker-entrypoint.sh.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: winover-front:latest
+    container_name: winover-front
+    ports:
+      - "4321:4321"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4321"
+      DATABASE_URL: file:/app/data/database.db
+      # Troque em produção (mín. 32 caracteres).
+      AUTH_SECRET: ${AUTH_SECRET:-winover-docker-demo-AUTH_SECRET-min-32-chars!!}
+    volumes:
+      - sqlite_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:

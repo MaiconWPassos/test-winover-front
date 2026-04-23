@@ -1,0 +1,41 @@
+---
+const year = new Date().getFullYear();
+const links = [
+	{ href: '#privacidade', label: 'Política de Privacidade' },
+	{ href: '#termos', label: 'Termos de Serviço' },
+	{ href: '#compliance', label: 'Compliance' },
+	{ href: '#suporte', label: 'Suporte' },
+];
+---
+
+<footer
+	class="border-t border-neutral-200/80 bg-white px-4 py-6 text-sm text-neutral-600 md:px-8"
+>
+	<div
+		class="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-8"
+	>
+		<div class="max-w-md space-y-1">
+			<p class="text-xs font-semibold tracking-[0.2em] text-neutral-900 uppercase">
+				Winover
+			</p>
+			<p class="text-xs leading-relaxed text-neutral-500">
+				© {year} Winover. Todos os direitos reservados. Programa de parceria global.
+			</p>
+		</div>
+
+		<nav aria-label="Rodapé" class="flex flex-wrap gap-x-5 gap-y-2 md:justify-center">
+			{
+				links.map(({ href, label }) => (
+					<a
+						href={href}
+						class="text-xs font-medium text-neutral-600 underline-offset-4 transition-colors hover:text-neutral-900 hover:underline"
+					>
+						{label}
+					</a>
+				))
+			}
+		</nav>
+
+		
+	</div>
+</footer>

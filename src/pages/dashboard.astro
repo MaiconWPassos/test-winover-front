@@ -1,0 +1,36 @@
+---
+export const prerender = false
+
+import '../styles/global.css'
+import AdminStockDashboard from '@/features/dashboard/AdminStockDashboard'
+import { findCompanyByIdForDashboard } from '@/server/company/company.repository'
+
+const session = Astro.locals.session
+if (!session) {
+	return Astro.redirect('/auth')
+}
+
+const company = await findCompanyByIdForDashboard(session.companyId)
+
+if (!company) {
+	return Astro.redirect('/auth')
+}
+
+const title = `Estoque · ${company.name}`
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="robots" content="noindex" />
+	</head>
+	<body class="min-h-dvh font-sans text-foreground antialiased">
+		<AdminStockDashboard client:load companyName={company.name} />
+	</body>
+</html>

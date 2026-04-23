@@ -1,0 +1,33 @@
+// Projeto de exemplo — SQLite
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  cnpj         String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  products     Product[]
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  active      Boolean  @default(true)
+  companyId   Int
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@index([companyId])
+}
